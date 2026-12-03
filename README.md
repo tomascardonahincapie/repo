@@ -16,6 +16,8 @@ flowchart LR
   A --> E[EmailJS / Google / Facebook]
 ```
 
+Para desplegar y entregar siga `GUIA_PASO_A_PASO.md`. El archivo `render.yaml` crea los tres servicios en Render (cada uno desde su rama) y `scripts/probar_despliegue.js` prueba el sistema desplegado y genera el PDF de ejemplo.
+
 ## Ramas y despliegue
 
 | Rama | Contenido | Plataforma | Dirección pública |
