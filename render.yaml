@@ -1,0 +1,84 @@
+services:
+  - type: web
+    name: srv-autenticacion
+    runtime: node
+    plan: free
+    branch: srv-autenticacion
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DB_SSL
+        value: "true"
+      - key: JWT_EXPIRES
+        value: 1h
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: JWT_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_REDIRECT_URL
+        sync: false
+      - key: EMAILJS_SERVICE_ID
+        sync: false
+      - key: EMAILJS_TEMPLATE_ID
+        sync: false
+      - key: EMAILJS_PUBLIC_KEY
+        sync: false
+      - key: EMAILJS_PRIVATE_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: FACEBOOK_APP_ID
+        sync: false
+      - key: FACEBOOK_APP_SECRET
+        sync: false
+      - key: FACEBOOK_REDIRECT_URI
+        sync: false
+
+  - type: web
+    name: srv-gestion
+    runtime: node
+    plan: free
+    branch: srv-gestion
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DB_SSL
+        value: "true"
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: JWT_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+
+  - type: web
+    name: srv-reportes
+    runtime: node
+    plan: free
+    branch: srv-reportes
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: GESTION_TIMEOUT_MS
+        value: "60000"
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: JWT_SECRET
+        sync: false
+      - key: GESTION_URL
+        sync: false
