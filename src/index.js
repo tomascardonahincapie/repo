@@ -1,4 +1,10 @@
 require('dotenv').config({ quiet: true });
+
+const faltantes = ['JWT_SECRET', 'DATABASE_URL'].filter((nombre) => !process.env[nombre]);
+if (faltantes.length > 0) {
+  console.error(`Faltan variables de entorno: ${faltantes.join(', ')}`);
+  process.exit(1);
+}
 const express = require('express');
 const cors = require('cors');
 require('./services/correo');
