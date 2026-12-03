@@ -1,7 +1,11 @@
 const ErrorApp = require('../errores');
-const { telefonos } = require('../repositories/repositorio');
+const { telefonos, usuarios } = require('../repositories/repositorio');
 const Telefono = require('../models/Telefono');
 const { validarId } = require('../validaciones');
+
+async function exigirPersona(usuarioId) {
+  if (!(await usuarios.buscar(usuarioId))) throw new ErrorApp(400, 'La persona indicada no existe');
+}
 
 async function listar() {
   return telefonos.listar();
@@ -18,6 +22,7 @@ async function crear(datos) {
     activo: datos.activo === undefined ? true : datos.activo,
     usuarioId: datos.usuarioId
   });
+  await exigirPersona(telefono.usuarioId);
   return telefonos.crear(telefono);
 }
 

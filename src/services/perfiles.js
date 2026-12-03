@@ -1,7 +1,11 @@
 const ErrorApp = require('../errores');
-const { perfiles } = require('../repositories/repositorio');
+const { perfiles, usuarios } = require('../repositories/repositorio');
 const PerfilSocial = require('../models/PerfilSocial');
 const { validarId } = require('../validaciones');
+
+async function exigirPersona(usuarioId) {
+  if (!(await usuarios.buscar(usuarioId))) throw new ErrorApp(400, 'La persona indicada no existe');
+}
 
 async function listar() {
   return perfiles.listar();
@@ -17,6 +21,7 @@ async function crear(datos) {
     usuarioId: datos.usuarioId,
     urlPerfil: datos.urlPerfil
   });
+  await exigirPersona(perfil.usuarioId);
   return perfiles.crear(perfil);
 }
 
