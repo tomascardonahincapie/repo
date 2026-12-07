@@ -1,0 +1,41 @@
+PRUEBAS CONTRA EL SISTEMA DESPLEGADO
+Fecha: 06/12/2026
+Autenticacion: https://srv-autenticacion-9o45.onrender.com
+Gestion:       https://srv-gestion-46tc.onrender.com
+Reportes:      https://srv-reportes-8irv.onrender.com
+Token y contrasena omitidos.
+
+AUTENTICACION
+POST /api/auth/login (correo verificado)            -> 200 token + cuenta
+GET  /api/auth/perfil (con token)                   -> 200
+POST /api/auth/login (clave incorrecta)             -> 401 {"error":"Correo o contraseña incorrectos"}
+POST /api/auth/registro (correo ya existente)       -> 409 {"error":"El correo ya está registrado"}
+POST /api/auth/registro (correo invalido)           -> 400 {"error":"Dato inválido: correo"}
+Ingreso con Google (GET /api/auth/google)           -> redireccion y codigo de un solo uso canjeado en /api/auth/oauth/token
+
+GESTION DE PERSONAL
+GET  /api/usuarios (sin token)                      -> 401 {"error":"Falta el token de sesión"}
+POST /api/usuarios                                  -> 201 persona creada (id 6)
+POST /api/usuarios (fecha futura)                   -> 400 {"error":"No puede ser una fecha futura"}
+PUT  /api/usuarios/6                                -> 200
+POST /api/telefonos                                 -> 201
+POST /api/telefonos (numero invalido)               -> 400 {"error":"Debe tener entre 7 y 15 dígitos (admite + inicial)"}
+GET  /api/telefonos/usuario/6                       -> 200
+PUT  /api/telefonos/{id}                            -> 200
+POST /api/redes-sociales                            -> 201
+POST /api/redes-sociales (repetida)                 -> 409 {"error":"Ya existe un registro con esos datos"}
+POST /api/perfiles                                  -> 201
+POST /api/perfiles (repetido)                       -> 409
+PUT  /api/perfiles/{id}                             -> 200
+DELETE /api/redes-sociales/{id} (con perfiles)      -> 409 {"error":"No se puede eliminar: tiene registros asociados"}
+GET  /api/usuarios/6/detalle                        -> 200 persona con telefonos y perfiles
+DELETE perfil, red social, telefono y persona       -> 200 (persona: "Persona eliminada")
+GET  /api/usuarios/6 (ya eliminada)                 -> 404 {"error":"Persona no encontrada"}
+
+REPORTES
+GET  /api/reportes/personas (sin token)             -> 401
+GET  /api/reportes/personas (con token)             -> 200 application/pdf
+     Content-Disposition: attachment; filename="reporte_personas_2026-12-06.pdf"
+     Archivo de ejemplo: docs/reporte_ejemplo.pdf
+
+Los datos de prueba se eliminaron al terminar.
