@@ -33,7 +33,7 @@ Están en `src/config.js`. Cambie ahí las tres direcciones si los servicios se 
 
 ## Ingreso con Google
 
-El servicio de autenticación devuelve un código de un solo uso en una página. En la app pulse **Ingresar con Google**, acepte en el navegador, copie el texto que aparece, vuelva y péguelo. La app lo canjea por el token.
+En la web el ingreso es automático: la app abre Google en la misma pestaña, el servicio de autenticación devuelve a la app con `?codigo=...` (variable `APP_REDIRECT_URL` del servicio apuntando a la dirección de la app), y la app canjea ese código por el token sin que el usuario escriba nada. En Expo Go el navegador no puede volver a la app, así que ahí se pega el código a mano.
 
 ## Estructura
 
@@ -42,7 +42,7 @@ El servicio de autenticación devuelve un código de un solo uso en una página.
 | `App.js` | Sesión, pestañas y navegación entre pantallas |
 | `src/api.js` | Llamadas a los tres servicios, token guardado y descarga del PDF |
 | `src/pantallas/` | Ingreso, Personas, FormPersona, Detalle, Reporte y Cuenta |
-| `src/components/` | Boton, Campo, Opciones, Mensaje y BotonEliminar, un archivo por componente |
+| `src/components/` | Boton, Campo, Opciones, Mensaje, BotonEliminar y Avatar, un archivo por componente |
 | `src/estilos.js` | Colores y estilos compartidos |
 
 El servidor gratuito de Render se duerme tras 15 minutos sin uso: la primera petición puede tardar cerca de un minuto.
