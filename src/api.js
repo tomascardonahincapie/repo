@@ -26,9 +26,23 @@ export async function cerrarSesion() {
   await AsyncStorage.removeItem('token');
 }
 
+const CAMPOS = {
+  correo: 'Correo',
+  password: 'Contraseña',
+  nombre: 'Nombre',
+  apellido: 'Apellido',
+  fechaNacimiento: 'Fecha de nacimiento',
+  ciudad: 'Ciudad',
+  numero: 'Número',
+  tipo: 'Tipo',
+  urlPerfil: 'Dirección del perfil',
+  codigo: 'Código'
+};
+
 function textoError(datos, estado) {
-  const detalles = Array.isArray(datos.detalles) && datos.detalles.length ? ' (' + datos.detalles.join(', ') + ')' : '';
-  return (datos.error || 'Error ' + estado) + detalles;
+  const lista = Array.isArray(datos.detalles) ? datos.detalles : [];
+  if (lista.length) return lista.map((d) => (typeof d === 'string' ? d : (CAMPOS[d.campo] || d.campo) + ': ' + d.mensaje)).join('. ');
+  return datos.error || 'Error ' + estado;
 }
 
 async function pedir(base, ruta, metodo = 'GET', cuerpo) {
@@ -73,15 +87,20 @@ export const personas = {
 
 export const telefonos = {
   crear: (datos) => pedir(GESTION_URL, '/api/telefonos', 'POST', datos),
+  actualizar: (id, datos) => pedir(GESTION_URL, '/api/telefonos/' + id, 'PUT', datos),
   eliminar: (id) => pedir(GESTION_URL, '/api/telefonos/' + id, 'DELETE')
 };
 
 export const redes = {
   listar: () => pedir(GESTION_URL, '/api/redes-sociales'),
-  crear: (nombre) => pedir(GESTION_URL, '/api/redes-sociales', 'POST', { nombre })
+  crear: (nombre) => pedir(GESTION_URL, '/api/redes-sociales', 'POST', { nombre }),
+  actualizar: (id, nombre) => pedir(GESTION_URL, '/api/redes-sociales/' + id, 'PUT', { nombre }),
+  eliminar: (id) => pedir(GESTION_URL, '/api/redes-sociales/' + id, 'DELETE')
 };
 
 export const perfiles = {
+  listar: () => pedir(GESTION_URL, '/api/perfiles-sociales'),
+  actualizar: (redId, usuarioId, urlPerfil) => pedir(GESTION_URL, '/api/perfiles-sociales/' + redId + '/' + usuarioId, 'PUT', { urlPerfil }),
   crear: (datos) => pedir(GESTION_URL, '/api/perfiles-sociales', 'POST', datos),
   eliminar: (redId, usuarioId) => pedir(GESTION_URL, '/api/perfiles-sociales/' + redId + '/' + usuarioId, 'DELETE')
 };
@@ -117,4 +136,23 @@ export function limpiarDireccion() {
 
 export function irAGoogle() {
   window.location.href = auth.urlGoogle;
+}
+
+export async function estadoServicios() {
+  const servicios = [
+    { nombre: 'Autenticación', url: AUTH_URL },
+    { nombre: 'Gestión de personal', url: GESTION_URL },
+    { nombre: 'Reportes', url: REPORTES_URL }
+  ];
+  return Promise.all(
+    servicios.map(async (s) => {
+      const inicio = Date.now();
+      try {
+        const respuesta = await fetch(s.url + '/');
+        return { ...s, activo: respuesta.ok, ms: Date.now() - inicio };
+      } catch (e) {
+        return { ...s, activo: false, ms: Date.now() - inicio };
+      }
+    })
+  );
 }
