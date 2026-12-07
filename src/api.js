@@ -105,3 +105,16 @@ export async function descargarReporte() {
   if (resultado.status !== 200) throw new Error('No se pudo generar el reporte (' + resultado.status + ')');
   await Sharing.shareAsync(resultado.uri, { mimeType: 'application/pdf', dialogTitle: 'Reporte de personas' });
 }
+
+export function codigoDeGoogle() {
+  if (Platform.OS !== 'web') return null;
+  return new URLSearchParams(window.location.search).get('codigo');
+}
+
+export function limpiarDireccion() {
+  if (Platform.OS === 'web') window.history.replaceState(null, '', window.location.pathname);
+}
+
+export function irAGoogle() {
+  window.location.href = auth.urlGoogle;
+}
