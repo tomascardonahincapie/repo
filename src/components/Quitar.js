@@ -15,10 +15,10 @@ export default function Quitar({ alConfirmar, texto = 'Quitar' }) {
     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
       <Text style={[estilos.detalle, { marginTop: 0, marginRight: 4 }]}>¿Seguro?</Text>
       <TouchableOpacity onPress={() => { setSeguro(false); alConfirmar(); }}>
-        <Text style={estilos.accionPeligro}>Sí</Text>
+        <Text style={[estilos.accionPeligro, { paddingHorizontal: 14, paddingVertical: 8 }]}>Sí</Text>
       </TouchableOpacity>
       <TouchableOpacity onPress={() => setSeguro(false)}>
-        <Text style={estilos.accion}>No</Text>
+        <Text style={[estilos.accion, { paddingHorizontal: 14, paddingVertical: 8, marginLeft: 4 }]}>No</Text>
       </TouchableOpacity>
     </View>
   );
