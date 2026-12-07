@@ -9,9 +9,11 @@ import FormPersona from './src/pantallas/FormPersona';
 import Detalle from './src/pantallas/Detalle';
 import Reporte from './src/pantallas/Reporte';
 import Cuenta from './src/pantallas/Cuenta';
+import Redes from './src/pantallas/Redes';
 
 const PESTANAS = [
   { id: 'personas', texto: 'Personas' },
+  { id: 'redes', texto: 'Redes' },
   { id: 'reporte', texto: 'Reporte' },
   { id: 'cuenta', texto: 'Cuenta' }
 ];
@@ -50,6 +52,11 @@ export default function App() {
     iniciar();
   }, [salir]);
 
+  function cambiarPestana(id) {
+    if (id === 'personas' && pestana === 'personas') volverALista();
+    setPestana(id);
+  }
+
   const volverALista = useCallback(() => {
     setVista({ nombre: 'lista' });
     setVersion((v) => v + 1);
@@ -74,8 +81,16 @@ export default function App() {
 
   let contenido;
   if (pestana === 'reporte') contenido = <Reporte />;
+  else if (pestana === 'redes') contenido = <Redes />;
   else if (pestana === 'cuenta') contenido = <Cuenta alSalir={salir} />;
-  else if (vista.nombre === 'form') contenido = <FormPersona persona={vista.persona} alGuardar={() => (vista.persona ? setVista({ nombre: 'detalle', id: vista.persona.id }) : volverALista())} alCancelar={() => (vista.persona ? setVista({ nombre: 'detalle', id: vista.persona.id }) : volverALista())} />;
+  else if (vista.nombre === 'form')
+    contenido = (
+      <FormPersona
+        persona={vista.persona}
+        alGuardar={() => (vista.persona ? setVista({ nombre: 'detalle', id: vista.persona.id }) : volverALista())}
+        alCancelar={() => (vista.persona ? setVista({ nombre: 'detalle', id: vista.persona.id }) : volverALista())}
+      />
+    );
   else if (vista.nombre === 'detalle') contenido = <Detalle key={vista.id} id={vista.id} alEditar={(persona) => setVista({ nombre: 'form', persona })} alVolver={volverALista} />;
   else contenido = <Personas key={version} alAbrir={(p) => setVista({ nombre: 'detalle', id: p.id })} alNueva={() => setVista({ nombre: 'form', persona: null })} />;
 
@@ -84,11 +99,13 @@ export default function App() {
       <StatusBar style="dark" />
       <View style={{ flex: 1 }}>{contenido}</View>
       <View style={estilos.barra}>
-        {PESTANAS.map((p) => (
-          <TouchableOpacity key={p.id} style={[estilos.pestana, pestana === p.id && estilos.pestanaFondoActivo]} onPress={() => setPestana(p.id)}>
-            <Text style={[estilos.pestanaTexto, pestana === p.id && estilos.pestanaActiva]}>{p.texto}</Text>
-          </TouchableOpacity>
-        ))}
+        <View style={estilos.barraInterior}>
+          {PESTANAS.map((p) => (
+            <TouchableOpacity key={p.id} style={[estilos.pestana, pestana === p.id && estilos.pestanaFondoActivo]} onPress={() => cambiarPestana(p.id)}>
+              <Text style={[estilos.pestanaTexto, pestana === p.id && estilos.pestanaActiva]}>{p.texto}</Text>
+            </TouchableOpacity>
+          ))}
+        </View>
       </View>
     </View>
   );
