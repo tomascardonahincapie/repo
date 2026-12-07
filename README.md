@@ -23,6 +23,10 @@ npx expo start
 
 Para abrirla en el navegador: `npm run web`.
 
+## Abrirla desde un solo archivo
+
+`app-movil.html` es la app completa en un único archivo. Descárguelo al teléfono o al computador y ábralo con Chrome, Edge o Safari: funciona sin instalar nada y se conecta al backend desplegado. Para regenerarlo después de cambiar el código: `npm run html`.
+
 ## Direcciones del backend
 
 Están en `src/config.js`. Cambie ahí las tres direcciones si los servicios se despliegan en otro lugar.
