@@ -4,10 +4,13 @@ Cliente móvil del backend de microservicios. Usa las mismas direcciones públic
 
 ## Qué hace
 
-- Registro con correo y código de verificación, ingreso con correo e ingreso con Google.
-- Lista, busca, crea, edita y elimina personas.
-- Agrega y quita teléfonos y perfiles de redes sociales de cada persona.
-- Genera el reporte PDF y lo abre o comparte desde el teléfono.
+- Registro con correo y código de verificación, ingreso con correo e ingreso automático con Google.
+- **Personas:** resumen con totales, búsqueda, crear, editar y eliminar.
+- **Detalle de cada persona:** agregar, editar (número, tipo, activo o inactivo) y quitar teléfonos; agregar, editar y quitar perfiles de redes sociales. Toda eliminación pide confirmación.
+- **Redes:** catálogo de redes sociales; crear, renombrar y eliminar (una red con perfiles asignados no se puede eliminar).
+- **Reporte:** descarga el PDF generado por el microservicio de reportes.
+- **Cuenta:** datos de la sesión y estado en vivo de los tres microservicios.
+- Los errores del backend se muestran con el campo y el motivo, y se avisa cuando el servidor gratuito está despertando.
 
 ## Ver la app en el teléfono
 
@@ -41,8 +44,8 @@ En la web el ingreso es automático: la app abre Google en la misma pestaña, el
 | --- | --- |
 | `App.js` | Sesión, pestañas y navegación entre pantallas |
 | `src/api.js` | Llamadas a los tres servicios, token guardado y descarga del PDF |
-| `src/pantallas/` | Ingreso, Personas, FormPersona, Detalle, Reporte y Cuenta |
-| `src/components/` | Boton, Campo, Opciones, Mensaje, BotonEliminar y Avatar, un archivo por componente |
+| `src/pantallas/` | Ingreso, Personas, FormPersona, Detalle, Redes, Reporte y Cuenta |
+| `src/components/` | Boton, Campo, Opciones, Mensaje, BotonEliminar, Avatar, Estadistica, Quitar, Cargando y Vacio, un archivo por componente |
 | `src/estilos.js` | Colores y estilos compartidos |
 
 El servidor gratuito de Render se duerme tras 15 minutos sin uso: la primera petición puede tardar cerca de un minuto.
