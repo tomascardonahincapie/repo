@@ -42,7 +42,7 @@ El servicio de autenticación devuelve un código de un solo uso en una página.
 | `App.js` | Sesión, pestañas y navegación entre pantallas |
 | `src/api.js` | Llamadas a los tres servicios, token guardado y descarga del PDF |
 | `src/pantallas/` | Ingreso, Personas, FormPersona, Detalle, Reporte y Cuenta |
-| `src/componentes.js` | Botón, campo, opciones y mensajes |
+| `src/components/` | Boton, Campo, Opciones, Mensaje y BotonEliminar, un archivo por componente |
 | `src/estilos.js` | Colores y estilos compartidos |
 
 El servidor gratuito de Render se duerme tras 15 minutos sin uso: la primera petición puede tardar cerca de un minuto.

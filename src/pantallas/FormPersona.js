@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ScrollView, Text, TouchableOpacity } from 'react-native';
 import { estilos } from '../estilos';
-import { Boton, Campo, Mensaje } from '../componentes';
+import { Boton, Campo, Mensaje } from '../components';
 import { personas } from '../api';
 
 export default function FormPersona({ persona, alGuardar, alCancelar }) {

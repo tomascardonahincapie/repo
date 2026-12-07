@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, Linking } from 'react-native';
 import { estilos } from '../estilos';
-import { Boton, Campo, Mensaje } from '../componentes';
+import { Boton, Campo, Mensaje } from '../components';
 import { auth, guardarSesion } from '../api';
 
 function extraerCodigo(texto) {

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { estilos } from '../estilos';
-import { Boton, BotonEliminar, Campo, Mensaje, Opciones } from '../componentes';
+import { Boton, BotonEliminar, Campo, Mensaje, Opciones } from '../components';
 import { personas, telefonos, redes, perfiles } from '../api';
 
 const TIPOS = ['Celular', 'Fijo', 'Trabajo', 'Otro'].map((t) => ({ valor: t, texto: t }));

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View, RefreshControl } from 'react-native';
 import { estilos } from '../estilos';
-import { Boton, Campo, Mensaje } from '../componentes';
+import { Boton, Campo, Mensaje } from '../components';
 import { personas } from '../api';
 
 export default function Personas({ alAbrir, alNueva }) {
