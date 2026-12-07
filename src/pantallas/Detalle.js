@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { estilos } from '../estilos';
-import { Boton, BotonEliminar, Campo, Mensaje, Opciones } from '../components';
+import { Avatar, Boton, BotonEliminar, Campo, Mensaje, Opciones } from '../components';
 import { personas, telefonos, redes, perfiles } from '../api';
 
 const TIPOS = ['Celular', 'Fijo', 'Trabajo', 'Otro'].map((t) => ({ valor: t, texto: t }));
@@ -85,8 +85,14 @@ export default function Detalle({ id, alEditar, alVolver }) {
       <TouchableOpacity onPress={alVolver}>
         <Text style={[estilos.enlace, { textAlign: 'left' }]}>‹ Volver</Text>
       </TouchableOpacity>
-      <Text style={estilos.titulo}>{persona.nombre} {persona.apellido}</Text>
-      <Text style={estilos.subtitulo}>{persona.edad} años · {persona.ciudad} · nació el {persona.fechaNacimiento.slice(0, 10)}</Text>
+      <View style={[estilos.tarjeta, { flexDirection: 'row', alignItems: 'center' }]}>
+        <Avatar nombre={persona.nombre} apellido={persona.apellido} id={persona.id} />
+        <View style={{ flex: 1 }}>
+          <Text style={[estilos.nombre, { fontSize: 20 }]}>{persona.nombre} {persona.apellido}</Text>
+          <Text style={estilos.detalle}>{persona.edad} años · {persona.ciudad}</Text>
+          <Text style={estilos.detalle}>Nació el {persona.fechaNacimiento.slice(0, 10)}</Text>
+        </View>
+      </View>
       <Mensaje error={error} exito={exito} />
       <Boton texto="Editar datos" tipo="claro" alPulsar={() => alEditar(persona)} />
 
@@ -99,7 +105,7 @@ export default function Detalle({ id, alEditar, alVolver }) {
             <Text style={estilos.detalle}>{t.tipo}</Text>
           </View>
           <TouchableOpacity onPress={() => hacer(() => telefonos.eliminar(t.id), 'Teléfono eliminado')}>
-            <Text style={{ color: '#b3261e', fontWeight: '600' }}>Quitar</Text>
+            <Text style={{ color: '#dc2626', fontWeight: '700' }}>Quitar</Text>
           </TouchableOpacity>
         </View>
       ))}
@@ -116,7 +122,7 @@ export default function Detalle({ id, alEditar, alVolver }) {
             <Text style={estilos.detalle}>{p.urlPerfil}</Text>
           </View>
           <TouchableOpacity onPress={() => hacer(() => perfiles.eliminar(p.redSocialId, id), 'Perfil eliminado')}>
-            <Text style={{ color: '#b3261e', fontWeight: '600' }}>Quitar</Text>
+            <Text style={{ color: '#dc2626', fontWeight: '700' }}>Quitar</Text>
           </TouchableOpacity>
         </View>
       ))}
