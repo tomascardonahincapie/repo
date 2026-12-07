@@ -4,3 +4,7 @@ export { default as Opciones } from './Opciones';
 export { default as Mensaje } from './Mensaje';
 export { default as BotonEliminar } from './BotonEliminar';
 export { default as Avatar } from './Avatar';
+export { default as Estadistica } from './Estadistica';
+export { default as Quitar } from './Quitar';
+export { default as Cargando } from './Cargando';
+export { default as Vacio } from './Vacio';
