@@ -5,7 +5,7 @@ import Boton from './Boton';
 
 export default function BotonEliminar({ texto, alConfirmar }) {
   const [seguro, setSeguro] = useState(false);
-  if (!seguro) return <Boton texto={texto} tipo="claro" alPulsar={() => setSeguro(true)} />;
+  if (!seguro) return <Boton texto={texto} tipo="peligroClaro" alPulsar={() => setSeguro(true)} />;
   return (
     <View>
       <Text style={[estilos.detalle, { marginBottom: 6 }]}>¿Seguro? No se puede deshacer.</Text>
