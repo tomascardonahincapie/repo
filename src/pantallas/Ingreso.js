@@ -97,8 +97,10 @@ export default function Ingreso({ alIngresar, errorInicial }) {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: '#f5f7fb' }} contentContainerStyle={{ paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
       <View style={estilos.cabecera}>
-        <Text style={estilos.cabeceraTitulo}>Gestión de personal</Text>
-        <Text style={estilos.cabeceraTexto}>{titulos[modo]}</Text>
+        <View style={estilos.cabeceraInterior}>
+          <Text style={estilos.cabeceraTitulo}>Gestión de personal</Text>
+          <Text style={estilos.cabeceraTexto}>{titulos[modo]}</Text>
+        </View>
       </View>
 
       <View style={[estilos.panel, { alignSelf: 'center', width: '92%' }]}>
