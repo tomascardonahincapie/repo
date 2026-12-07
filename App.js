@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { estilos, color } from './src/estilos';
-import { cargarSesion, cerrarSesion, cuandoExpire } from './src/api';
+import { auth, cargarSesion, cerrarSesion, cuandoExpire, codigoDeGoogle, limpiarDireccion, guardarSesion } from './src/api';
 import Ingreso from './src/pantallas/Ingreso';
 import Personas from './src/pantallas/Personas';
 import FormPersona from './src/pantallas/FormPersona';
@@ -22,6 +22,7 @@ export default function App() {
   const [pestana, setPestana] = useState('personas');
   const [vista, setVista] = useState({ nombre: 'lista' });
   const [version, setVersion] = useState(0);
+  const [errorGoogle, setErrorGoogle] = useState('');
 
   const salir = useCallback(async () => {
     await cerrarSesion();
@@ -32,10 +33,21 @@ export default function App() {
 
   useEffect(() => {
     cuandoExpire(salir);
-    cargarSesion().then((token) => {
-      setSesion(!!token);
+    async function iniciar() {
+      const codigo = codigoDeGoogle();
+      if (codigo) {
+        limpiarDireccion();
+        try {
+          const respuesta = await auth.canjear(codigo);
+          await guardarSesion(respuesta.token);
+        } catch (e) {
+          setErrorGoogle('No se pudo entrar con Google: ' + e.message);
+        }
+      }
+      setSesion(!!(await cargarSesion()));
       setListo(true);
-    });
+    }
+    iniciar();
   }, [salir]);
 
   const volverALista = useCallback(() => {
@@ -54,8 +66,8 @@ export default function App() {
   if (!sesion) {
     return (
       <>
-        <StatusBar style="dark" />
-        <Ingreso alIngresar={() => setSesion(true)} />
+        <StatusBar style="light" />
+        <Ingreso errorInicial={errorGoogle} alIngresar={() => setSesion(true)} />
       </>
     );
   }
@@ -73,7 +85,7 @@ export default function App() {
       <View style={{ flex: 1 }}>{contenido}</View>
       <View style={estilos.barra}>
         {PESTANAS.map((p) => (
-          <TouchableOpacity key={p.id} style={estilos.pestana} onPress={() => setPestana(p.id)}>
+          <TouchableOpacity key={p.id} style={[estilos.pestana, pestana === p.id && estilos.pestanaFondoActivo]} onPress={() => setPestana(p.id)}>
             <Text style={[estilos.pestanaTexto, pestana === p.id && estilos.pestanaActiva]}>{p.texto}</Text>
           </TouchableOpacity>
         ))}
