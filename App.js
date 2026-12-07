@@ -1,0 +1,83 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { estilos, color } from './src/estilos';
+import { cargarSesion, cerrarSesion, cuandoExpire } from './src/api';
+import Ingreso from './src/pantallas/Ingreso';
+import Personas from './src/pantallas/Personas';
+import FormPersona from './src/pantallas/FormPersona';
+import Detalle from './src/pantallas/Detalle';
+import Reporte from './src/pantallas/Reporte';
+import Cuenta from './src/pantallas/Cuenta';
+
+const PESTANAS = [
+  { id: 'personas', texto: 'Personas' },
+  { id: 'reporte', texto: 'Reporte' },
+  { id: 'cuenta', texto: 'Cuenta' }
+];
+
+export default function App() {
+  const [listo, setListo] = useState(false);
+  const [sesion, setSesion] = useState(false);
+  const [pestana, setPestana] = useState('personas');
+  const [vista, setVista] = useState({ nombre: 'lista' });
+  const [version, setVersion] = useState(0);
+
+  const salir = useCallback(async () => {
+    await cerrarSesion();
+    setSesion(false);
+    setPestana('personas');
+    setVista({ nombre: 'lista' });
+  }, []);
+
+  useEffect(() => {
+    cuandoExpire(salir);
+    cargarSesion().then((token) => {
+      setSesion(!!token);
+      setListo(true);
+    });
+  }, [salir]);
+
+  const volverALista = useCallback(() => {
+    setVista({ nombre: 'lista' });
+    setVersion((v) => v + 1);
+  }, []);
+
+  if (!listo) {
+    return (
+      <View style={[estilos.pantalla, { justifyContent: 'center' }]}>
+        <ActivityIndicator color={color.primario} size="large" />
+      </View>
+    );
+  }
+
+  if (!sesion) {
+    return (
+      <>
+        <StatusBar style="dark" />
+        <Ingreso alIngresar={() => setSesion(true)} />
+      </>
+    );
+  }
+
+  let contenido;
+  if (pestana === 'reporte') contenido = <Reporte />;
+  else if (pestana === 'cuenta') contenido = <Cuenta alSalir={salir} />;
+  else if (vista.nombre === 'form') contenido = <FormPersona persona={vista.persona} alGuardar={() => (vista.persona ? setVista({ nombre: 'detalle', id: vista.persona.id }) : volverALista())} alCancelar={() => (vista.persona ? setVista({ nombre: 'detalle', id: vista.persona.id }) : volverALista())} />;
+  else if (vista.nombre === 'detalle') contenido = <Detalle key={vista.id} id={vista.id} alEditar={(persona) => setVista({ nombre: 'form', persona })} alVolver={volverALista} />;
+  else contenido = <Personas key={version} alAbrir={(p) => setVista({ nombre: 'detalle', id: p.id })} alNueva={() => setVista({ nombre: 'form', persona: null })} />;
+
+  return (
+    <View style={{ flex: 1 }}>
+      <StatusBar style="dark" />
+      <View style={{ flex: 1 }}>{contenido}</View>
+      <View style={estilos.barra}>
+        {PESTANAS.map((p) => (
+          <TouchableOpacity key={p.id} style={estilos.pestana} onPress={() => setPestana(p.id)}>
+            <Text style={[estilos.pestanaTexto, pestana === p.id && estilos.pestanaActiva]}>{p.texto}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    </View>
+  );
+}

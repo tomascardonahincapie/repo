@@ -1,0 +1,107 @@
+import { Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as FileSystem from 'expo-file-system/legacy';
+import * as Sharing from 'expo-sharing';
+import { AUTH_URL, GESTION_URL, REPORTES_URL } from './config';
+
+let token = null;
+let alExpirar = () => {};
+
+export function cuandoExpire(funcion) {
+  alExpirar = funcion;
+}
+
+export async function cargarSesion() {
+  token = await AsyncStorage.getItem('token');
+  return token;
+}
+
+export async function guardarSesion(nuevo) {
+  token = nuevo;
+  await AsyncStorage.setItem('token', nuevo);
+}
+
+export async function cerrarSesion() {
+  token = null;
+  await AsyncStorage.removeItem('token');
+}
+
+function textoError(datos, estado) {
+  const detalles = Array.isArray(datos.detalles) && datos.detalles.length ? ' (' + datos.detalles.join(', ') + ')' : '';
+  return (datos.error || 'Error ' + estado) + detalles;
+}
+
+async function pedir(base, ruta, metodo = 'GET', cuerpo) {
+  const cabeceras = { 'Content-Type': 'application/json' };
+  if (token) cabeceras.Authorization = 'Bearer ' + token;
+  let respuesta;
+  try {
+    respuesta = await fetch(base + ruta, {
+      method: metodo,
+      headers: cabeceras,
+      body: cuerpo ? JSON.stringify(cuerpo) : undefined
+    });
+  } catch (e) {
+    throw new Error('No se pudo conectar. Si el servidor estaba dormido, espera un minuto y reintenta.');
+  }
+  const datos = await respuesta.json().catch(() => ({}));
+  if (!respuesta.ok) {
+    if (respuesta.status === 401 && token && base !== AUTH_URL) alExpirar();
+    const error = new Error(textoError(datos, respuesta.status));
+    error.estado = respuesta.status;
+    throw error;
+  }
+  return datos;
+}
+
+export const auth = {
+  registro: (datos) => pedir(AUTH_URL, '/api/auth/registro', 'POST', datos),
+  verificar: (correo, codigo) => pedir(AUTH_URL, '/api/auth/verificar', 'POST', { correo, codigo }),
+  reenviar: (correo) => pedir(AUTH_URL, '/api/auth/reenviar-verificacion', 'POST', { correo }),
+  login: (correo, password) => pedir(AUTH_URL, '/api/auth/login', 'POST', { correo, password }),
+  canjear: (codigo) => pedir(AUTH_URL, '/api/auth/oauth/token', 'POST', { codigo }),
+  perfil: () => pedir(AUTH_URL, '/api/auth/perfil'),
+  urlGoogle: AUTH_URL + '/api/auth/google'
+};
+
+export const personas = {
+  completo: () => pedir(GESTION_URL, '/api/usuarios/completo'),
+  crear: (datos) => pedir(GESTION_URL, '/api/usuarios', 'POST', datos),
+  actualizar: (id, datos) => pedir(GESTION_URL, '/api/usuarios/' + id, 'PUT', datos),
+  eliminar: (id) => pedir(GESTION_URL, '/api/usuarios/' + id, 'DELETE')
+};
+
+export const telefonos = {
+  crear: (datos) => pedir(GESTION_URL, '/api/telefonos', 'POST', datos),
+  eliminar: (id) => pedir(GESTION_URL, '/api/telefonos/' + id, 'DELETE')
+};
+
+export const redes = {
+  listar: () => pedir(GESTION_URL, '/api/redes-sociales'),
+  crear: (nombre) => pedir(GESTION_URL, '/api/redes-sociales', 'POST', { nombre })
+};
+
+export const perfiles = {
+  crear: (datos) => pedir(GESTION_URL, '/api/perfiles-sociales', 'POST', datos),
+  eliminar: (redId, usuarioId) => pedir(GESTION_URL, '/api/perfiles-sociales/' + redId + '/' + usuarioId, 'DELETE')
+};
+
+export async function descargarReporte() {
+  const url = REPORTES_URL + '/api/reportes/personas';
+  const cabeceras = { Authorization: 'Bearer ' + token };
+  if (Platform.OS === 'web') {
+    const respuesta = await fetch(url, { headers: cabeceras });
+    if (respuesta.status === 401) alExpirar();
+    if (!respuesta.ok) throw new Error('No se pudo generar el reporte (' + respuesta.status + ')');
+    const archivo = await respuesta.blob();
+    const enlace = document.createElement('a');
+    enlace.href = URL.createObjectURL(archivo);
+    enlace.download = 'reporte_personas.pdf';
+    enlace.click();
+    return;
+  }
+  const resultado = await FileSystem.downloadAsync(url, FileSystem.cacheDirectory + 'reporte_personas.pdf', { headers: cabeceras });
+  if (resultado.status === 401) alExpirar();
+  if (resultado.status !== 200) throw new Error('No se pudo generar el reporte (' + resultado.status + ')');
+  await Sharing.shareAsync(resultado.uri, { mimeType: 'application/pdf', dialogTitle: 'Reporte de personas' });
+}
