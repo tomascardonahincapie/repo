@@ -50,7 +50,7 @@ export const estilos = StyleSheet.create({
   chipTextoActivo: { color: '#fff', fontWeight: '600' },
   mensajeError: { backgroundColor: color.errorSuave, color: color.error, padding: 12, borderRadius: 12, marginBottom: 12, overflow: 'hidden' },
   mensajeExito: { backgroundColor: color.exitoSuave, color: color.exito, padding: 12, borderRadius: 12, marginBottom: 12, overflow: 'hidden' },
-  barra: { flexDirection: 'row', backgroundColor: color.tarjeta, paddingHorizontal: 12, paddingTop: 8, paddingBottom: Platform.OS === 'ios' ? 26 : 10, borderTopWidth: 1, borderTopColor: color.borde },
+  barra: { backgroundColor: color.tarjeta, paddingHorizontal: 12, paddingTop: 8, paddingBottom: Platform.OS === 'ios' ? 26 : 10, borderTopWidth: 1, borderTopColor: color.borde },
   barraInterior: { flexDirection: 'row', width: '100%', maxWidth: 560, alignSelf: 'center' },
   pestana: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 12, marginHorizontal: 4 },
   pestanaFondoActivo: { backgroundColor: color.primarioSuave },
