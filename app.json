@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Gestion de Personal",
+    "slug": "gestion-personal-movil",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "co.sena.gestionpersonal",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "co.sena.gestionpersonal"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "gestionpersonal"
+  }
+}
