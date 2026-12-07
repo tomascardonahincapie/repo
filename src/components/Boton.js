@@ -3,11 +3,18 @@ import { Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { estilos, color } from '../estilos';
 
 export default function Boton({ texto, alPulsar, tipo, cargando, desactivado }) {
-  const estiloBoton = [estilos.boton, tipo === 'claro' && estilos.botonClaro, tipo === 'peligro' && estilos.botonPeligro, (cargando || desactivado) && { opacity: 0.6 }];
-  const estiloTexto = [estilos.botonTexto, tipo === 'claro' && estilos.botonClaroTexto];
+  const estiloBoton = [
+    estilos.boton,
+    tipo === 'claro' && estilos.botonClaro,
+    tipo === 'peligro' && estilos.botonPeligro,
+    tipo === 'google' && estilos.botonGoogle,
+    (cargando || desactivado) && { opacity: 0.6 }
+  ];
+  const estiloTexto = [estilos.botonTexto, tipo === 'claro' && estilos.botonClaroTexto, tipo === 'google' && estilos.botonGoogleTexto];
+  const colorCarga = tipo === 'claro' || tipo === 'google' ? color.primario : '#fff';
   return (
-    <TouchableOpacity style={estiloBoton} onPress={alPulsar} disabled={cargando || desactivado}>
-      {cargando ? <ActivityIndicator color={tipo === 'claro' ? color.primario : '#fff'} /> : <Text style={estiloTexto}>{texto}</Text>}
+    <TouchableOpacity style={estiloBoton} onPress={alPulsar} disabled={cargando || desactivado} activeOpacity={0.8}>
+      {cargando ? <ActivityIndicator color={colorCarga} /> : <Text style={estiloTexto}>{tipo === 'google' ? <Text style={{ color: '#4285f4', fontWeight: '800' }}>G  </Text> : null}{texto}</Text>}
     </TouchableOpacity>
   );
 }
