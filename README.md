@@ -23,9 +23,9 @@ Para desplegar y entregar siga `GUIA_PASO_A_PASO.md`. El archivo `render.yaml` c
 | Rama | Contenido | Plataforma | Dirección pública |
 | --- | --- | --- | --- |
 | `main` | README, scripts SQL, Postman, evidencias | No se despliega | - |
-| `srv-autenticacion` | Microservicio de autenticación | Render | https://COMPLETAR.onrender.com |
-| `srv-gestion` | Microservicio de gestión de personal | Render | https://COMPLETAR.onrender.com |
-| `srv-reportes` | Microservicio de reportes | Render | https://COMPLETAR.onrender.com |
+| `srv-autenticacion` | Microservicio de autenticación | Render | https://srv-autenticacion-9o45.onrender.com |
+| `srv-gestion` | Microservicio de gestión de personal | Render | https://srv-gestion-46tc.onrender.com |
+| `srv-reportes` | Microservicio de reportes | Render | https://srv-reportes-8irv.onrender.com |
 
 Las ramas de servicio no se fusionan entre sí ni en `main`.
 
@@ -71,7 +71,7 @@ Un *Web Service* por servicio: repositorio de Git, rama del servicio, *Build Com
 
 **Google.** En Google Cloud Console cree credenciales *ID de cliente OAuth* (aplicación web). En *URI de redireccionamiento autorizados* agregue `https://URL-AUTENTICACION/api/auth/google/callback` (igual a `GOOGLE_REDIRECT_URI`). Agregue su correo como usuario de prueba.
 
-**Facebook.** En Meta for Developers cree una aplicación con *Inicio de sesión con Facebook*. En *URI de redireccionamiento de OAuth válidos* agregue `https://URL-AUTENTICACION/api/auth/facebook/callback`. En modo desarrollo solo ingresan cuentas con un rol en la aplicación.
+**Facebook.** Está implementado en el código (`src/strategies/facebook.js`), pero no se configuró ni se probó en el despliegue. En Meta for Developers cree una aplicación con *Inicio de sesión con Facebook*. En *URI de redireccionamiento de OAuth válidos* agregue `https://URL-AUTENTICACION/api/auth/facebook/callback`. En modo desarrollo solo ingresan cuentas con un rol en la aplicación.
 
 **EmailJS.** Conecte un servicio de correo (por ejemplo Gmail) y cree una plantilla. En *To Email* ponga `{{to_email}}` y en el cuerpo use `{{nombre}}` y `{{codigo}}` (el código vence en 15 minutos). En *Account → Security* active las peticiones de aplicaciones que no son un navegador. El plan gratuito permite 200 envíos al mes.
 

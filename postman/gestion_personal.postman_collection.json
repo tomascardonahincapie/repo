@@ -1119,19 +1119,19 @@
   "variable": [
     {
       "key": "auth_url",
-      "value": "http://localhost:3001"
+      "value": "https://srv-autenticacion-9o45.onrender.com"
     },
     {
       "key": "gestion_url",
-      "value": "http://localhost:3000"
+      "value": "https://srv-gestion-46tc.onrender.com"
     },
     {
       "key": "reportes_url",
-      "value": "http://localhost:3002"
+      "value": "https://srv-reportes-8irv.onrender.com"
     },
     {
       "key": "correo_prueba",
-      "value": "prueba@ejemplo.com"
+      "value": "tomascardonahincapie+prueba@gmail.com"
     },
     {
       "key": "token",
