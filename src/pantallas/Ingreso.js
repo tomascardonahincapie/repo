@@ -1,14 +1,8 @@
 import React, { useState } from 'react';
-import { ScrollView, Text, TouchableOpacity, View, Linking, Platform } from 'react-native';
+import { ScrollView, Text, TouchableOpacity, View, Platform } from 'react-native';
 import { estilos } from '../estilos';
 import { Boton, Campo, Mensaje } from '../components';
-import { auth, guardarSesion, irAGoogle } from '../api';
-
-function extraerCodigo(texto) {
-  const limpio = texto.trim();
-  const encontrado = limpio.match(/codigo=([A-Za-z0-9_-]+)/) || limpio.match(/"codigo"\s*:\s*"([^"]+)"/);
-  return encontrado ? encontrado[1] : limpio;
-}
+import { auth, guardarSesion, irAGoogle, googleDesdeApp } from '../api';
 
 export default function Ingreso({ alIngresar, errorInicial }) {
   const [modo, setModo] = useState('login');
@@ -48,8 +42,11 @@ export default function Ingreso({ alIngresar, errorInicial }) {
       irAGoogle();
       return;
     }
-    Linking.openURL(auth.urlGoogle);
-    cambiar('google');
+    ejecutar(async () => {
+      const codigo = await googleDesdeApp();
+      if (!codigo) throw new Error('Se canceló el ingreso con Google.');
+      await entrar(await auth.canjear(codigo));
+    });
   }
 
   const ingresar = () =>
@@ -87,12 +84,7 @@ export default function Ingreso({ alIngresar, errorInicial }) {
       setExito(respuesta.mensaje);
     });
 
-  const canjear = () =>
-    ejecutar(async () => {
-      await entrar(await auth.canjear(extraerCodigo(codigo)));
-    });
-
-  const titulos = { login: 'Inicia sesión para continuar', registro: 'Crea tu cuenta', verificar: 'Verifica tu correo', google: 'Ingreso con Google' };
+  const titulos = { login: 'Inicia sesión para continuar', registro: 'Crea tu cuenta', verificar: 'Verifica tu correo' };
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: '#f5f7fb' }} contentContainerStyle={{ paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
@@ -106,7 +98,7 @@ export default function Ingreso({ alIngresar, errorInicial }) {
       <View style={[estilos.panel, { alignSelf: 'center', width: '92%' }]}>
         <Mensaje error={error} exito={exito} />
 
-        {modo !== 'google' && <Campo etiqueta="Correo" value={correo} onChangeText={setCorreo} keyboardType="email-address" placeholder="correo@ejemplo.com" />}
+        <Campo etiqueta="Correo" value={correo} onChangeText={setCorreo} keyboardType="email-address" placeholder="correo@ejemplo.com" />
         {modo === 'registro' && <Campo etiqueta="Nombre" value={nombre} onChangeText={setNombre} autoCapitalize="words" placeholder="Tu nombre" />}
         {(modo === 'login' || modo === 'registro') && <Campo etiqueta="Contraseña" value={password} onChangeText={setPassword} secureTextEntry placeholder="••••••••" />}
 
@@ -145,16 +137,6 @@ export default function Ingreso({ alIngresar, errorInicial }) {
           </>
         )}
 
-        {modo === 'google' && (
-          <>
-            <Text style={[estilos.detalle, { marginBottom: 12 }]}>En Expo Go el navegador no puede devolver el código a la app. Copia el código que muestra la página y pégalo aquí.</Text>
-            <Campo etiqueta="Código recibido" value={codigo} onChangeText={setCodigo} multiline />
-            <Boton texto="Entrar" alPulsar={canjear} cargando={cargando} desactivado={!codigo.trim()} />
-            <TouchableOpacity onPress={() => cambiar('login')}>
-              <Text style={estilos.enlace}>Volver</Text>
-            </TouchableOpacity>
-          </>
-        )}
       </View>
     </ScrollView>
   );
