@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Gestion de Personal",
+    "name": "Gestión de Personal",
     "slug": "gestion-personal-movil",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -11,11 +11,19 @@
       "supportsTablet": true
     },
     "android": {
-      "package": "co.sena.gestionpersonal"
+      "package": "co.sena.gestionpersonal",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundColor": "#4f46e5"
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "scheme": "gestionpersonal"
+    "scheme": "gestionpersonal",
+    "splash": {
+      "backgroundColor": "#4f46e5"
+    }
   }
 }
