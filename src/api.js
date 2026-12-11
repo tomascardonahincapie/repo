@@ -2,7 +2,8 @@ import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
-import { AUTH_URL, GESTION_URL, REPORTES_URL } from './config';
+import * as WebBrowser from 'expo-web-browser';
+import { AUTH_URL, GESTION_URL, REPORTES_URL, APP_URL } from './config';
 
 let token = null;
 let alExpirar = () => {};
@@ -136,6 +137,32 @@ export function limpiarDireccion() {
 
 export function irAGoogle() {
   window.location.href = auth.urlGoogle;
+}
+
+export function revisarRegresoAApp() {
+  if (Platform.OS !== 'web') return null;
+  const parametros = new URLSearchParams(window.location.search);
+  if (parametros.get('volver') === 'app') {
+    localStorage.setItem('volverApp', String(Date.now()));
+    irAGoogle();
+    return 'google';
+  }
+  const marca = Number(localStorage.getItem('volverApp') || 0);
+  const codigo = parametros.get('codigo');
+  if (codigo && Date.now() - marca < 600000) {
+    localStorage.removeItem('volverApp');
+    const enlace = 'gestionpersonal://auth?codigo=' + encodeURIComponent(codigo);
+    window.location.href = enlace;
+    return enlace;
+  }
+  return null;
+}
+
+export async function googleDesdeApp() {
+  const resultado = await WebBrowser.openAuthSessionAsync(APP_URL + '/?volver=app', 'gestionpersonal://auth');
+  if (resultado.type !== 'success') return null;
+  const encontrado = resultado.url.match(/codigo=([^&]+)/);
+  return encontrado ? decodeURIComponent(encontrado[1]) : null;
 }
 
 export async function estadoServicios() {
