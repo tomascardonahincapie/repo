@@ -34,7 +34,7 @@ Para abrirla en el navegador: `npm run web`.
 
 El APK se compila en GitHub Actions con el flujo `.github/workflows/apk.yml`:
 
-1. En GitHub abra **Actions → Generar APK → Run workflow** sobre la rama `app-movil`.
+1. Cada cambio que se sube a la rama `app-movil` genera el APK solo. Se ve en GitHub, en **Actions → Generar APK**.
 2. Al terminar (unos 20 minutos), descargue el artefacto `gestion-personal-apk` y descomprímalo.
 3. Copie `app-release.apk` al teléfono y ábralo para instalarlo (Android pedirá permitir apps de origen desconocido).
 
