@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { estilos, color } from './src/estilos';
-import { auth, cargarSesion, cerrarSesion, cuandoExpire, codigoDeGoogle, limpiarDireccion, guardarSesion } from './src/api';
+import { auth, cargarSesion, cerrarSesion, cuandoExpire, codigoDeGoogle, limpiarDireccion, guardarSesion, revisarRegresoAApp } from './src/api';
+import { Boton } from './src/components';
 import Ingreso from './src/pantallas/Ingreso';
 import Personas from './src/pantallas/Personas';
 import FormPersona from './src/pantallas/FormPersona';
@@ -25,6 +26,7 @@ export default function App() {
   const [vista, setVista] = useState({ nombre: 'lista' });
   const [version, setVersion] = useState(0);
   const [errorGoogle, setErrorGoogle] = useState('');
+  const [enlaceApp, setEnlaceApp] = useState(null);
 
   const salir = useCallback(async () => {
     await cerrarSesion();
@@ -36,6 +38,13 @@ export default function App() {
   useEffect(() => {
     cuandoExpire(salir);
     async function iniciar() {
+      const regreso = revisarRegresoAApp();
+      if (regreso === 'google') return;
+      if (regreso) {
+        setEnlaceApp(regreso);
+        setListo(true);
+        return;
+      }
       const codigo = codigoDeGoogle();
       if (codigo) {
         limpiarDireccion();
@@ -66,6 +75,18 @@ export default function App() {
     return (
       <View style={[estilos.pantalla, { justifyContent: 'center' }]}>
         <ActivityIndicator color={color.primario} size="large" />
+      </View>
+    );
+  }
+
+  if (enlaceApp) {
+    return (
+      <View style={[estilos.pantalla, { justifyContent: 'center' }]}>
+        <View style={estilos.contenido}>
+          <Text style={estilos.titulo}>Listo</Text>
+          <Text style={estilos.subtitulo}>Ya entraste con Google. Vuelve a la app para continuar.</Text>
+          <Boton texto="Abrir la app" alPulsar={() => (window.location.href = enlaceApp)} />
+        </View>
       </View>
     );
   }
