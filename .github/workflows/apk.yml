@@ -1,6 +1,8 @@
 name: Generar APK
 
 on:
+  push:
+    branches: [app-movil]
   workflow_dispatch:
 
 jobs:
