@@ -30,13 +30,23 @@ Para abrirla en el navegador: `npm run web`.
 
 `app-movil.html` es la app completa en un único archivo. Descárguelo al teléfono o al computador y ábralo con Chrome, Edge o Safari: funciona sin instalar nada y se conecta al backend desplegado. Para regenerarlo después de cambiar el código: `npm run html`.
 
+## Generar el APK
+
+El APK se compila en GitHub Actions con el flujo `.github/workflows/apk.yml`:
+
+1. En GitHub abra **Actions → Generar APK → Run workflow** sobre la rama `app-movil`.
+2. Al terminar (unos 20 minutos), descargue el artefacto `gestion-personal-apk` y descomprímalo.
+3. Copie `app-release.apk` al teléfono y ábralo para instalarlo (Android pedirá permitir apps de origen desconocido).
+
+El APK está compilado para teléfonos de 64 bits (`arm64-v8a`), que son casi todos los actuales. En el APK el ingreso con Google abre el navegador y vuelve solo a la app con el enlace `gestionpersonal://`.
+
 ## Direcciones del backend
 
 Están en `src/config.js`. Cambie ahí las tres direcciones si los servicios se despliegan en otro lugar.
 
 ## Ingreso con Google
 
-En la web el ingreso es automático: la app abre Google en la misma pestaña, el servicio de autenticación devuelve a la app con `?codigo=...` (variable `APP_REDIRECT_URL` del servicio apuntando a la dirección de la app), y la app canjea ese código por el token sin que el usuario escriba nada. En Expo Go el navegador no puede volver a la app, así que ahí se pega el código a mano.
+En la web el ingreso es automático: la app abre Google en la misma pestaña, el servicio de autenticación devuelve a la app con `?codigo=...` (variable `APP_REDIRECT_URL` del servicio apuntando a la dirección de la app), y la app canjea ese código por el token sin que el usuario escriba nada. En el APK, la app abre la dirección web con `?volver=app`; esa página guarda una marca, va a Google y, al regresar con el código, lo envía a la app con `gestionpersonal://auth?codigo=...` sin canjearlo en la web. En Expo Go el ingreso con Google no funciona porque Expo Go no recibe ese enlace; use el APK o la web.
 
 ## Estructura
 
